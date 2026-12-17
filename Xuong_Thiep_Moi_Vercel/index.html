@@ -213,15 +213,15 @@ let generated = [];
 const dedication = {
   coverTitle:'Lâu rồi,',
   coverSubtitle:'mình chưa ngồi lại.',
-  coverEnding:'cả nhà gửi chị một lá thư cuối năm.',
-  firstLabel:'Dạo này chị thế nào?',
-  firstTitle:'Có những hôm, cả nhà lại nhắc đến chị.',
-  firstText:'Từ ngày chị nghỉ làm, mỗi người lại bận với nhịp sống của mình. Thỉnh thoảng, giữa một ngày rất bình thường, ai đó nhắc một chuyện cũ rồi cả nhà lại nhớ đến chị. Có một câu tụi mình muốn hỏi chị từ lâu: “Dạo này chị thế nào?”',
+  coverEnding:'cả nhà gửi bạn một lá thư cuối năm.',
+  firstLabel:'Dạo này bạn thế nào?',
+  firstTitle:'Có những hôm, cả nhà lại nhắc đến bạn.',
+  firstText:'Từ dạo ít gặp nhau hơn, ai cũng bận với nhịp sống riêng. Có hôm chỉ cần ai đó nhắc một chuyện cũ, cả nhà lại nhớ đến bạn. Rồi tụi mình tự hỏi: “Dạo này bạn thế nào?”',
   secondLabel:'Chuyện cũ, kể lại cùng nhau',
   secondTitle:'Chắc mỗi người nhớ một chuyện khác nhau.',
-  secondText:'Có thể chị nhớ một câu nói làm cả nhóm bật cười. Còn tụi mình lại nhớ cảm giác có chị ở đó, giữa những ngày đi làm tưởng như chẳng có gì đặc biệt. Nếu hôm ấy gặp nhau, chị kể tụi mình nghe một chuyện chị còn nhớ nhé. Tụi mình cũng có chuyện muốn kể chị nghe.',
-  inviteLabel:'Nhà mình để dành một chỗ cho chị',
-  signoff:'Hẹn gặp chị,',
+  secondText:'Có thể bạn vẫn nhớ một câu nói từng làm cả nhóm bật cười. Tụi mình thì nhớ những ngày đi làm bình thường có bạn ở đó. Hôm gặp nhau, bạn kể tụi mình nghe một chuyện bạn còn nhớ nhé. Tụi mình cũng có chuyện muốn kể bạn nghe.',
+  inviteLabel:'Nhà mình để dành một chỗ cho bạn',
+  signoff:'Hẹn gặp bạn,',
 };
 const standardStory = Object.fromEntries(Object.keys(dedication).map(key => [key, byId(key).textContent]));
 const genericMessages = new Set([
@@ -229,7 +229,7 @@ const genericMessages = new Set([
   'Rất mong được gặp bạn và cùng nhau khép lại một năm thật đáng nhớ.',
   'Mời bạn đến dùng bữa cùng nhà mình.',
 ]);
-const giangMessage = 'Nếu hôm ấy chị sắp xếp được, ghé ăn với nhà mình một bữa nhé. Tụi mình muốn nghe xem dạo này chị ra sao, rồi cùng ngồi nhắc lại mấy chuyện ngày trước.';
+const giangMessage = 'Nếu sắp xếp được, bạn ghé ăn với nhà mình một bữa nhé. Tụi mình muốn nghe bạn kể dạo này ra sao, rồi cùng nhắc lại mấy chuyện ngày trước.';
 function isGiang(guest) {
   return /^ms\.?\s+giang$/iu.test(String(guest ?? '').trim());
 }
