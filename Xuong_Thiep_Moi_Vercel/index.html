@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#201719">
+<meta name="robots" content="noindex">
+<meta name="description" content="Một năm, chung một nhà. Thiệp tất niên của đại gia đình QA · ESH · HCR.">
+<meta property="og:title" content="Một năm, chung một nhà | QA · ESH · HCR">
+<meta property="og:description" content="Mở liên kết để xem thiệp mời của bạn.">
+<title>Xưởng Thiệp Mời</title>
+<style>
+@font-face{font-family:"Dancing Script";src:url("dancing-script-700.ttf") format("truetype");font-style:normal;font-weight:700;font-display:swap}
+
+:root{color-scheme:light;--ink:#21191b;--muted:#65595b;--paper:#fffdf9;--line:#e8ddd6;--accent:#762e44;--canvas:#f4ede7;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--canvas);color:var(--ink)}
+[hidden]{display:none!important}
+header{background:#24191f;color:#fff9f3}
+.bar{max-width:1320px;margin:auto;padding:1rem clamp(1rem,4vw,3rem);display:flex;align-items:center;justify-content:space-between;gap:.9rem;flex-wrap:wrap}
+.brand{font-size:1rem;letter-spacing:.02em;font-weight:700;display:flex;align-items:center;gap:.65rem}
+.brand i,.envelope{display:inline-block;width:1.5rem;height:1.05rem;border:1px solid currentColor;border-radius:.18rem;position:relative;overflow:hidden}
+.brand i::after,.envelope::after{content:"";position:absolute;left:16%;top:-77%;width:65%;aspect-ratio:1;transform:rotate(45deg);border:1px solid currentColor}
+main{max-width:1320px;margin:auto;padding:clamp(1rem,4vw,3rem);display:grid;grid-template-columns:minmax(335px, 410px) minmax(0,1fr);gap:clamp(1rem,4vw,3rem);align-items:start}
+form{padding:clamp(1rem,2.6vw,1.7rem);background:var(--paper);border:1px solid var(--line);border-radius:1.15rem;box-shadow:0 8px 28px #39221c09}
+h1,h2,p{margin:0}
+h1{font:700 clamp(1.6rem,3vw,2.1rem)/1.16 Georgia,serif;margin-bottom:1.3rem}
+label,legend{font-size:.875rem;font-weight:650}
+.field{display:grid;gap:.35rem;margin:.85rem 0;min-width:0}
+input,textarea{width:100%;min-width:0;font:inherit;font-size:1rem;padding:.57rem .65rem;border:1px solid #cbbdb6;border-radius:.45rem;background:white;color:var(--ink)}
+textarea{resize:vertical;min-height:4.3rem}
+.two{display:grid;grid-template-columns:1.1fr .9fr;gap:.75rem}
+fieldset{border:0;padding:0;margin:1rem 0;min-width:0}
+.choices{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.4rem}
+.choice{position:relative;display:flex;align-items:center;gap:.35rem;padding:.38rem .55rem;border:1px solid var(--line);border-radius:.45rem;cursor:pointer}
+.choice:has(input:checked){border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.choice:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+.choice input{position:absolute;inset:0;appearance:none;opacity:0;cursor:pointer;margin:0}
+.swatch{width:.8rem;height:.8rem;border-radius:50%;background:var(--color)}
+button,.button{font:inherit;font-weight:650;border-radius:.5rem;border:1px solid transparent;padding:.6rem .85rem;cursor:pointer;text-decoration:none;line-height:1.3;display:inline-flex;align-items:center;justify-content:center;min-height:2.7rem}
+.primary{background:var(--accent);color:white}
+.primary:hover{background:#572236}
+.secondary{background:transparent;color:inherit;border-color:currentColor}
+:focus-visible{outline:2px solid #b57c40;outline-offset:3px}
+.actions{display:flex;flex-wrap:wrap;gap:.55rem;align-items:center;margin-top:.8rem}
+#status{color:#645257;font-size:.875rem;margin:.55rem 0 0}
+#links{margin-top:.85rem}
+#links:empty{display:none}
+.link-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.4rem;align-items:center;padding:.55rem 0;border-top:1px solid var(--line)}
+.link-row a{color:var(--accent);overflow-wrap:anywhere}
+.link-row button{font-size:.87rem}
+.preview-head{display:flex;justify-content:space-between;align-items:center;margin:0 0 .7rem;font-weight:650;color:var(--muted);font-size:.9rem}
+.stage{background:#ded0cb;background-image:radial-gradient(ellipse at top,#f7ece5,transparent 68%),linear-gradient(155deg,#d9c0bb,#cab7b5);padding:clamp(.65rem,3vw,2rem);border:1px solid #d6c5bf;border-radius:1.2rem;min-width:0}
+.envelope{width:2.4rem;height:1.65rem;margin-bottom:1.35rem}
+.guest{font:italic 400 clamp(1.22rem,3vw,1.75rem)/1.35 Georgia,serif;margin:0 0 1rem;color:inherit}
+.when{font-size:1rem;font-weight:700}
+.where,.message{font-size:1rem;line-height:1.6;margin:.5rem 0 0;white-space:pre-wrap}
+.message{margin:1.2rem 0 0;opacity:.9;max-width:34ch}
+.map{margin-top:1rem}
+body.guestmode{background:#21151b}
+body.guestmode header,body.guestmode form,body.guestmode .preview-head{display:none}
+body.guestmode main{display:block;max-width:780px}
+body.guestmode .stage{background:transparent;border:0;padding:0}
+
+.error{max-width:35rem;margin:2rem auto;color:#fff;padding:1rem}
+@media(max-width:805px){main{grid-template-columns:minmax(0,1fr)}.stage{max-width:650px;margin:auto}.preview-head{max-width:650px;margin:.2rem auto .7rem}}
+@media(max-width:370px){.two{grid-template-columns:1fr;gap:0}.bar{padding-inline:.75rem}}
+
+/* Invitation chapters */
+.stage{padding:0;background:#231519;border:0;box-shadow:0 17px 55px #49273430;overflow:hidden}
+.story{--night:#221318;--deep:#491c29;--end:#371921;--cream:#fff3db;--brass:#e9c695;--rose:#8f4254;--pale:#fcf4e7;--festive:"Dancing Script",system-ui,sans-serif;color:var(--cream);overflow-wrap:anywhere}
+.story[data-theme="noir"]{--night:#11141b;--deep:#252936;--end:#1d202b;--cream:#fff2dc;--brass:#e8cc96;--rose:#765a47;--pale:#fbf4e8}
+.story[data-theme="pine"]{--night:#12251e;--deep:#23473a;--end:#1b372d;--cream:#fff6df;--brass:#e5cd9f;--rose:#57654b;--pale:#f5f3e5}
+.story-cover{position:relative;display:grid;place-items:center;isolation:isolate;text-align:center;min-height:34.5rem;padding:4rem 1.55rem;color:var(--cream);background:var(--night)}
+.story-cover::before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(180deg,#1810163b 0%,#1f121773 58%,#10090d25 100%),url("ban-tiec.webp") center 58% / cover no-repeat}
+.story-cover::after{content:"";position:absolute;inset:1.05rem;z-index:-1;border:1px solid #e9c69575;pointer-events:none}
+.story-cover-content{width:100%;max-width:40rem;padding-bottom:clamp(1rem,5vw,3.5rem);text-shadow:0 2px 14px #0f080cbb}
+.story[data-theme="noir"] .story-cover::before{filter:saturate(.36)}
+.story[data-theme="pine"] .story-cover::before{filter:hue-rotate(27deg) saturate(.75)}
+.story-label{font-size:.82rem;font-weight:720;letter-spacing:.17em;text-transform:uppercase;color:var(--brass)}
+.story-cover h2{font:700 clamp(2.75rem,8.2vw,6.1rem)/1.13 var(--festive);letter-spacing:normal;word-break:normal;margin:1.15rem 0 1.2rem;text-wrap:balance}
+.story-cover h2 span{display:block}
+.story-cover h2 span:last-child{color:var(--brass)}
+.cover-note{font-size:1rem;margin:0 auto 1.4rem;line-height:1.65;max-width:31ch}
+.story-cover .button{border:1px solid var(--brass);background:var(--brass);color:var(--night);font-size:.9rem;text-shadow:none}
+.story-cover .button:hover{background:var(--cream)}
+.story-cover .envelope{margin-bottom:1rem;color:var(--brass);width:2.2rem;height:1.45rem}
+.story-chapters{background:var(--pale);color:#352627;padding:clamp(1.4rem,5vw,4.3rem)}
+.chapter + .chapter{margin-top:clamp(2.1rem,5vw,3.9rem);padding-top:clamp(2.1rem,5vw,3.3rem);border-top:1px solid #bea8928c}
+.chapter-tag{font-size:.8rem;font-weight:750;letter-spacing:.11em;text-transform:uppercase;color:#774450}
+.chapter h3,.story-invite h3{font:700 clamp(2.15rem,5.2vw,3.85rem)/1.19 var(--festive);letter-spacing:normal;margin:.55rem 0 1rem;text-wrap:balance}
+.chapter p:not(.chapter-tag){font-size:1rem;line-height:1.72;max-width:52ch}
+.team-grid{list-style:none;margin:1.45rem 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem}
+.team-grid li{border:1px solid #dcc6b5;background:#fffaf3;padding:.75rem .65rem;border-radius:.4rem;font-size:.875rem;line-height:1.45}
+.team-grid b{display:block;font:700 1.2rem/1.15 Georgia,serif;color:#74364a;margin-bottom:.32rem}
+.story-invite{background:radial-gradient(ellipse at 50% 2%,var(--deep),transparent 68%),var(--night);text-align:center;padding:clamp(2.5rem,6vw,5rem) clamp(1.2rem,5vw,3rem)}
+.story-invite .guest{font:700 clamp(1.65rem,4vw,2.3rem)/1.2 var(--festive);color:var(--brass);margin:.7rem 0 1.25rem}
+.story-invite .message{margin:0 auto;color:var(--cream);max-width:48ch;opacity:1}
+.invite-details{margin:1.65rem auto 0;padding:1.2rem .3rem 0;border-top:1px solid #e9c69570;max-width:34rem}
+.invite-details > .story-label{margin-bottom:.5rem}
+.story-invite .where,.story-invite .when{color:var(--cream)}
+.story-invite .map{color:var(--cream);border-color:var(--brass)}
+.story-invite .map:hover{background:var(--brass);color:var(--night)}
+.story-close{font-size:.92rem;line-height:1.6;color:var(--brass);margin-top:1.7rem}
+.story [id]{scroll-margin-top:.8rem}
+@media(max-width:805px){.stage{max-width:650px}.story-cover{min-height:29rem}}
+@media(max-width:410px){.team-grid{grid-template-columns:1fr}.team-grid b{display:inline-block;min-width:2.7rem;margin:0 .25rem 0 0}}
+body.guestmode .stage{background:var(--night,#221318);border:0;padding:0}
+body.guestmode .story-cover{min-height:min(44rem, calc(100svh - 2rem))}
+
+.story[data-dedication="giang"] .story-cover h2{font-size:clamp(2.5rem,9vw,5.35rem)}
+.story[data-dedication="giang"] .story-chapters{background:linear-gradient(115deg,#f7eddc,var(--pale) 45%,#fbf0e1)}
+.story[data-dedication="giang"] .chapter p:not(.chapter-tag){max-width:58ch}
+@media(prefers-reduced-motion:no-preference){
+  .story-cover::before{animation:table-arrives 3s ease-out both}
+  .story-cover-content > :is(.envelope,.story-label,h2,.cover-note,button){animation:letter-arrives .62s cubic-bezier(.2,.72,.3,1) both}
+  .story-cover-content > .story-label{animation-delay:.09s}
+  .story-cover-content > h2{animation-delay:.18s}
+  .story-cover-content > .cover-note{animation-delay:.28s}
+  .story-cover-content > button{animation-delay:.38s}
+  .story-cover.is-opening .envelope::after{animation:flap-opens .34s ease-in-out both}
+  .story-cover.is-opening .envelope{animation:envelope-lifts .34s ease-out both}
+  .story.motion-ready [data-reveal] > :not([hidden]){transition:opacity .58s ease-out,transform .58s cubic-bezier(.2,.72,.3,1)}
+  .story.motion-ready [data-reveal]:not(.is-visible):not(:focus-within) > :not([hidden]){opacity:0;transform:translateY(.9rem)}
+  .story.motion-ready [data-reveal].is-visible > :nth-child(2){transition-delay:.06s}
+  .story.motion-ready [data-reveal].is-visible > :nth-child(n+3){transition-delay:.12s}
+}
+@keyframes table-arrives{from{transform:scale(1.07);opacity:.73}to{transform:scale(1);opacity:1}}
+@keyframes letter-arrives{from{opacity:0;transform:translateY(.7rem)}to{opacity:1;transform:translateY(0)}}
+@keyframes flap-opens{from{transform:rotate(45deg)}to{transform:translateY(-.6rem) rotate(45deg);opacity:.25}}
+@keyframes envelope-lifts{50%{transform:translateY(-.18rem) scale(1.08)}to{transform:scale(1.05)}}
+</style>
+</head>
+<body>
+<header><div class="bar"><span class="brand"><i aria-hidden="true"></i> Xưởng Thiệp Mời</span><button type="button" class="secondary" id="sample">Đặt lại mẫu</button></div></header>
+<main>
+<form id="editor">
+<h1>Tạo thiệp mời</h1>
+<label class="field">Tên sự kiện<input name="title" maxlength="95" required></label>
+<div class="two">
+<label class="field">Ngày tổ chức<input type="date" name="date"></label>
+<label class="field">Giờ tổ chức<input type="time" name="time"></label>
+</div>
+<label class="field">Địa điểm<input name="venue" maxlength="145"></label>
+<label class="field">Link bản đồ<input type="url" name="map" maxlength="450" placeholder="https://maps.app.goo.gl/…"></label>
+<label class="field">Lời mời<textarea name="message" maxlength="320" rows="2"></textarea></label>
+<label class="field">Tên khách, mỗi người một dòng<textarea name="guests" rows="3" maxlength="10000" placeholder="Mr Đức&#10;Chị Lan"></textarea></label>
+<fieldset><legend>Màu thiệp</legend><div class="choices">
+<label class="choice"><input type="radio" name="theme" value="wine" checked><span class="swatch" style="--color:#762e44"></span> Đỏ rượu</label>
+<label class="choice"><input type="radio" name="theme" value="noir"><span class="swatch" style="--color:#242631"></span> Đen vàng</label>
+<label class="choice"><input type="radio" name="theme" value="pine"><span class="swatch" style="--color:#31584a"></span> Xanh thông</label>
+</div></fieldset>
+<div class="actions"><button class="primary" type="submit">Tạo link thiệp</button><button class="secondary" id="copyAll" type="button" hidden>Sao chép tất cả</button></div>
+<p id="status" role="status"></p>
+<div id="links"></div>
+</form>
+<section aria-label="Thiệp mời">
+<div class="preview-head"><span>Xem trước</span><span id="themeLabel"></span></div>
+<div class="stage">
+<article class="story" id="card" data-theme="wine">
+  <div class="story-cover">
+    <div class="story-cover-content">
+      <span class="envelope" aria-hidden="true"></span>
+      <p class="story-label">Đại gia đình QA · ESH · HCR</p>
+      <h2><span id="coverTitle">Một năm,</span><span id="coverSubtitle">chung một nhà.</span></h2>
+      <p class="cover-note">Gửi <strong id="coverGuest">Quý khách</strong>, <span id="coverEnding">mời bạn cùng mở lá thư cuối năm của nhà mình.</span></p>
+      <button class="button" id="openStory" type="button">Mở thiệp</button>
+    </div>
+  </div>
+  <div class="story-chapters" id="chapters" tabindex="-1">
+    <section class="chapter" data-reveal>
+      <p class="chapter-tag" id="firstLabel">Chuyện một năm</p>
+      <h3 id="firstTitle">Ba bộ phận, chung một nhịp.</h3>
+      <p id="firstText">Có những ngày mình gặp nhau qua một câu hỏi cần giải đáp, một việc cần kiểm tra lại hay một lời nhờ hỗ trợ. Công việc mỗi đội mỗi khác, nhưng đến lúc cần là lại có người đứng cạnh.</p>
+      <ul class="team-grid" id="teamGrid" aria-label="Ba bộ phận">
+        <li><b>QA</b> Giữ vững chất lượng.</li>
+        <li><b>ESH</b> Cùng giữ nơi làm việc an toàn.</li>
+        <li><b>HCR</b> Sát cánh trong công việc mỗi ngày.</li>
+      </ul>
+    </section>
+    <section class="chapter" data-reveal>
+      <p class="chapter-tag" id="secondLabel">Chuyện của nhà mình</p>
+      <h3 id="secondTitle">Nhớ nhất là những lần có nhau.</h3>
+      <p id="secondText">Một tiếng “để mình xem cùng”, một lần hỗ trợ đúng lúc, một câu hỏi thăm trước khi về. Những điều nhỏ ấy làm một năm nhiều việc trở nên dễ thở hơn. Cuối năm rồi, mình hẹn nhau một buổi để kể lại những chuyện mà ngày thường chưa kịp kể nhé.</p>
+    </section>
+  </div>
+  <section class="story-invite" data-reveal aria-label="Lời mời dự tiệc">
+    <p class="story-label" id="inviteLabel">Hẹn nhau ở bàn tiệc</p>
+    <h3 id="eventTitle">Tiệc Tất Niên 2026</h3>
+    <p class="guest" id="guest"></p>
+    <p class="message" id="message"></p>
+    <div class="invite-details" id="inviteDetails" hidden>
+      <p class="story-label">Thông tin buổi tiệc</p>
+      <p class="when" id="when"></p>
+      <p class="where" id="where"></p>
+      <a class="button secondary map" id="mapLink" target="_blank" rel="noopener noreferrer" hidden>Mở bản đồ</a>
+    </div>
+    <p class="story-close"><span id="signoff">Hẹn gặp bạn,</span><br><strong>Đại gia đình QA · ESH · HCR</strong></p>
+  </section>
+</article></div>
+</section>
+</main>
+<p class="error" id="error" hidden>Link thiệp này bị thiếu hoặc sai. Bạn có thể xin người gửi gửi lại link đầy đủ.</p>
+<script>
+'use strict';
+const editor = document.querySelector('#editor');
+const byId = id => document.getElementById(id);
+const themes = {wine:'Đỏ rượu',noir:'Đen vàng',pine:'Xanh thông'};
+const fields = {title:95,date:10,time:5,venue:145,map:450,message:320,theme:10};
+const demo = {title:'Tiệc Tất Niên 2026',date:'',time:'',venue:'',map:'',message:'Mời bạn đến dùng bữa cùng nhà mình. Chúng ta sẽ dành một buổi tối để cười thật nhiều và cảm ơn nhau vì đã cùng đi qua năm nay.',theme:'wine',guests:''};
+const draftKey = 'xuong-thiep-moi-v1';
+let generated = [];
+const dedication = {
+  coverTitle:'Lâu rồi,',
+  coverSubtitle:'mình chưa ngồi lại.',
+  coverEnding:'cả nhà gửi chị một lá thư cuối năm.',
+  firstLabel:'Dạo này chị thế nào?',
+  firstTitle:'Có những hôm, cả nhà lại nhắc đến chị.',
+  firstText:'Từ ngày chị nghỉ làm, mỗi người lại bận với nhịp sống của mình. Thỉnh thoảng, giữa một ngày rất bình thường, ai đó nhắc một chuyện cũ rồi cả nhà lại nhớ đến chị. Có một câu tụi mình muốn hỏi chị từ lâu: “Dạo này chị thế nào?”',
+  secondLabel:'Chuyện cũ, kể lại cùng nhau',
+  secondTitle:'Chắc mỗi người nhớ một chuyện khác nhau.',
+  secondText:'Có thể chị nhớ một câu nói làm cả nhóm bật cười. Còn tụi mình lại nhớ cảm giác có chị ở đó, giữa những ngày đi làm tưởng như chẳng có gì đặc biệt. Nếu hôm ấy gặp nhau, chị kể tụi mình nghe một chuyện chị còn nhớ nhé. Tụi mình cũng có chuyện muốn kể chị nghe.',
+  inviteLabel:'Nhà mình để dành một chỗ cho chị',
+  signoff:'Hẹn gặp chị,',
+};
+const standardStory = Object.fromEntries(Object.keys(dedication).map(key => [key, byId(key).textContent]));
+const genericMessages = new Set([
+  demo.message,
+  'Rất mong được gặp bạn và cùng nhau khép lại một năm thật đáng nhớ.',
+  'Mời bạn đến dùng bữa cùng nhà mình.',
+]);
+const giangMessage = 'Nếu hôm ấy chị sắp xếp được, ghé ăn với nhà mình một bữa nhé. Tụi mình muốn nghe xem dạo này chị ra sao, rồi cùng ngồi nhắc lại mấy chuyện ngày trước.';
+function isGiang(guest) {
+  return /^ms\.?\s+giang$/iu.test(String(guest ?? '').trim());
+}
+
+
+function clean(data) {
+  const valid = {};
+  for (const [key, length] of Object.entries(fields)) valid[key] = String(data[key] ?? '').normalize('NFC').trim().slice(0, length);
+  valid.title ||= 'Thiệp mời';
+  if (!Object.hasOwn(themes,valid.theme)) valid.theme = 'wine';
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(valid.date) || Number.isNaN(Date.parse(valid.date))) valid.date = '';
+  if (!/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(valid.time)) valid.time = '';
+  return valid;
+}
+
+function safeMap(value) {
+  try {
+    const parsed = new URL(value);
+    if (['https:','http:'].includes(parsed.protocol) && !parsed.username && !parsed.password) return parsed.href;
+  } catch {}
+  return '';
+}
+
+function render(data, guest) {
+  const invite = clean(data);
+  byId('card').dataset.theme = invite.theme;
+  byId('themeLabel').textContent = themes[invite.theme];
+  byId('eventTitle').textContent = invite.title;
+  byId('guest').textContent = guest || 'Quý khách';
+  byId('coverGuest').textContent = guest || 'Quý khách';
+  const forGiang = isGiang(guest);
+  byId('card').dataset.dedication = forGiang ? 'giang' : 'general';
+  for (const [key, value] of Object.entries(forGiang ? dedication : standardStory)) byId(key).textContent = value;
+  byId('teamGrid').hidden = forGiang;
+  const day = invite.date ? new Intl.DateTimeFormat('vi-VN', {
+    weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC',
+  }).format(new Date(invite.date + 'T00:00:00Z')) : '';
+  byId('when').textContent = [invite.time, day].filter(Boolean).join(' · ');
+  byId('where').textContent = invite.venue;
+  byId('message').textContent = forGiang && (!invite.message || genericMessages.has(invite.message)) ? giangMessage : invite.message;
+  const map = safeMap(invite.map);
+  byId('mapLink').hidden = !map;
+  byId('inviteDetails').hidden = !(invite.date || invite.time || invite.venue || map);
+  if (map) byId('mapLink').href = map;
+  else byId('mapLink').removeAttribute('href');
+}
+
+function namesFrom(text) {
+  return [...new Set(text.split(/\r?\n/).map(n => n.normalize('NFC').trim().slice(0,95)).filter(Boolean))];
+}
+
+function draft() {
+  return Object.fromEntries(new FormData(editor));
+}
+
+function storeDraft() {
+  const data = draft();
+  render(data, namesFrom(data.guests)[0]);
+  try { localStorage.setItem(draftKey,JSON.stringify(data)); } catch {}
+  if (generated.length) {
+    generated = [];
+    byId('links').replaceChildren();
+    byId('copyAll').hidden = true;
+    byId('status').textContent = 'Nội dung đã thay đổi. Bấm Tạo link thiệp để cập nhật.';
+  }
+}
+
+function fill(data) {
+  const values = {...demo,...clean(data),guests:String(data.guests ?? '').slice(0,10000)};
+  for (const [name,value] of Object.entries(values)) editor.elements.namedItem(name).value = value;
+}
+
+function makeLink(data, name) {
+  const url = new URL(location.href);
+  url.search = '';
+  url.hash = new URLSearchParams({thiep:JSON.stringify({...clean(data),guest:name})}).toString();
+  return url.href;
+}
+
+async function copy(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    byId('status').textContent = 'Đã sao chép.';
+  } catch {
+    const field = document.createElement('textarea');
+    field.value = text;
+    field.setAttribute('aria-label','Liên kết để sao chép');
+    byId('status').replaceChildren('Chọn và sao chép liên kết bên dưới.',field);
+    field.select();
+  }
+}
+
+function showLinks(data) {
+  const names = namesFrom(data.guests);
+  generated = (names.length ? names : ['Quý khách']).map(name => ({name,link:makeLink(data,name)}));
+  const list = document.createDocumentFragment();
+  for (const {name,link} of generated) {
+    const row = document.createElement('div');
+    row.className = 'link-row';
+    const open = document.createElement('a');
+    open.textContent = name;
+    open.href = link;
+    open.target = '_blank';
+    open.rel = 'noopener';
+    open.title = 'Mở thiệp của ' + name;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'secondary';
+    button.textContent = 'Sao chép';
+    button.setAttribute('aria-label','Sao chép thiệp của ' + name);
+    button.addEventListener('click',() => copy(link));
+    row.append(open,button);
+    list.append(row);
+  }
+  byId('links').replaceChildren(list);
+  byId('copyAll').hidden = generated.length < 2;
+  byId('status').textContent = generated.length + ' link thiệp đã sẵn sàng.';
+}
+
+const motion = matchMedia('(prefers-reduced-motion: reduce)');
+byId('openStory').addEventListener('click', () => {
+  const button = byId('openStory');
+  const cover = button.closest('.story-cover');
+  const chapters = byId('chapters');
+  function openChapters() {
+    cover.classList.remove('is-opening');
+    chapters.focus({preventScroll:true});
+    chapters.scrollIntoView({behavior: motion.matches ? 'auto' : 'smooth'});
+  }
+  if (motion.matches) {
+    openChapters();
+    return;
+  }
+  if (cover.classList.contains('is-opening')) return;
+  cover.classList.add('is-opening');
+  setTimeout(openChapters, 340);
+});
+
+if (!motion.matches && 'IntersectionObserver' in window) {
+  const observer = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add('is-visible');
+      observer.unobserve(entry.target);
+    }
+  }, {threshold: 0.12});
+  byId('card').classList.add('motion-ready');
+  for (const part of document.querySelectorAll('[data-reveal]')) observer.observe(part);
+}
+
+const payload = new URLSearchParams(location.hash.slice(1)).get('thiep');
+if (payload !== null) {
+  document.body.classList.add('guestmode');
+  try {
+    const data = JSON.parse(payload);
+    if (!data || typeof data.title !== 'string' || !data.title.trim()) throw new Error('Invalid invitation');
+    render(data,String(data.guest ?? '').normalize('NFC').trim().slice(0,95));
+    document.title = clean(data).title + ' | Thiệp mời';
+  } catch {
+    document.querySelector('main').hidden = true;
+    byId('error').hidden = false;
+  }
+} else {
+  let initial = demo;
+  try { initial = JSON.parse(localStorage.getItem(draftKey)) || demo; } catch {}
+  fill(initial);
+  storeDraft();
+  editor.addEventListener('input',storeDraft);
+  editor.addEventListener('submit',event => {
+    event.preventDefault();
+    showLinks(draft());
+  });
+  byId('sample').addEventListener('click',() => { fill(demo); storeDraft(); });
+  byId('copyAll').addEventListener('click',() => copy(generated.map(({name,link}) => name + '\n' + link).join('\n\n')));
+}
+</script>
+</body>
+</html>
